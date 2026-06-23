@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur de charges sociales — IndéSwiss</title>
+  <meta name="description" content="Calculez gratuitement toutes vos charges sociales en tant qu'indépendant·e en Suisse : AVS, AI, APG, allocations familiales, LAA, LPP. Résultats en temps réel, taux 2025.">
+  <link rel="canonical" href="https://indeswiss.ch/calculateur.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        IndéSwiss <span class="ch">CH</span>
+      </a>
+      <div class="nav__links">
+        <a href="calculateur.html" class="nav__link" style="color:var(--navy);font-weight:600;">Calculateur</a>
+        <a href="index.html#produits" class="nav__link">Ressources</a>
+        <a href="index.html#faq" class="nav__link">FAQ</a>
+        <a href="index.html#produits" class="btn btn--primary btn--sm">Ressources →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero calculateur -->
+  <div class="calc-hero">
+    <div class="container">
+      <h1>Calculateur de charges sociales 2025</h1>
+      <p>Pour indépendants suisses — AVS, AI, APG, AF, LAA, LPP. Calcul en temps réel, données non sauvegardées.</p>
+    </div>
+  </div>
+
+  <!-- Calculateur -->
+  <div class="container">
+    <div class="calc-layout">
+
+      <!-- Formulaire -->
+      <div class="calc-form-section">
+
+        <!-- Étape 1 : Revenu -->
+        <div class="calc-card">
+          <h3><span class="step-num">1</span> Votre revenu annuel net d'activité indépendante</h3>
+
+          <div class="field field--range">
+            <div class="range-display">
+              <div>
+                <div class="range-display__label">Revenu annuel net estimé</div>
+                <div class="range-display__value" id="revenu-display">CHF 80'000</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="range-display__label">Saisie libre</div>
+                <input type="number" id="revenu" value="80000" min="0" max="300000" step="1000"
+                  style="width:120px;text-align:right;padding:6px 10px;font-size:0.9rem;font-weight:600;">
+              </div>
+            </div>
+            <input type="range" id="revenu-slider" min="0" max="300000" step="1000" value="80000">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-light);">
+              <span>CHF 0</span>
+              <span>CHF 150'000</span>
+              <span>CHF 300'000</span>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding:12px 14px;background:#EFF6FF;border-radius:var(--radius-sm);border:1px solid #BFDBFE;">
+            <p style="font-size:0.82rem;color:#1D4ED8;margin:0;">
+              <strong>Revenu net d'activité</strong> = chiffre d'affaires − frais professionnels déductibles (matériel, déplacements, loyer bureau, etc.). C'est ce revenu net que la caisse AVS prend en compte pour calculer vos cotisations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Étape 2 : Situation -->
+        <div class="calc-card">
+          <h3><span class="step-num">2</span> Votre situation</h3>
+
+          <div class="field">
+            <label for="canton">Canton d'activité principale</label>
+            <select id="canton">
+              <optgroup label="Suisse romande">
+                <option value="VD" selected>Vaud (VD)</option>
+                <option value="GE">Genève (GE)</option>
+                <option value="FR">Fribourg (FR)</option>
+                <option value="VS">Valais (VS)</option>
+                <option value="NE">Neuchâtel (NE)</option>
+                <option value="JU">Jura (JU)</option>
+              </optgroup>
+              <optgroup label="Autres cantons">
+                <option value="BE">Berne (BE)</option>
+                <option value="SO">Soleure (SO)</option>
+                <option value="AG">Argovie (AG)</option>
+                <option value="ZH">Zurich (ZH)</option>
+                <option value="BS">Bâle-Ville (BS)</option>
+                <option value="BL">Bâle-Campagne (BL)</option>
+                <option value="SG">Saint-Gall (SG)</option>
+                <option value="GR">Grisons (GR)</option>
+                <option value="TI">Tessin (TI)</option>
+                <option value="LU">Lucerne (LU)</option>
+                <option value="ZG">Zoug (ZG)</option>
+                <option value="SZ">Schwyz (SZ)</option>
+                <option value="TG">Thurgovie (TG)</option>
+                <option value="SH">Schaffhouse (SH)</option>
+                <option value="AR">Appenzell Rh.-Ext. (AR)</option>
+                <option value="AI">Appenzell Rh.-Int. (AI)</option>
+                <option value="GL">Glaris (GL)</option>
+                <option value="UR">Uri (UR)</option>
+                <option value="OW">Obwald (OW)</option>
+                <option value="NW">Nidwald (NW)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="age">Votre âge <span class="opt">(pour le calcul LPP)</span></label>
+            <input type="number" id="age" value="35" min="18" max="65" placeholder="35">
+          </div>
+        </div>
+
+        <!-- Étape 3 : Options -->
+        <div class="calc-card">
+          <h3><span class="step-num">3</span> Assurances complémentaires</h3>
+          <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:16px;">Ces assurances sont <strong>facultatives</strong> pour les indépendants mais recommandées selon votre profil. Activez celles qui vous concernent.</p>
+
+          <div class="toggle-group">
+
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-af">
+              <div class="toggle-label">
+                <strong>Allocations familiales (AF)</strong>
+                <span>Activez si vous avez des enfants à charge ou souhaitez simuler la cotisation à la CAF cantonale</span>
+              </div>
+            </label>
+
+            <label class="toggle-item checked">
+              <input type="checkbox" id="toggle-laa" checked>
+              <div class="toggle-label">
+                <strong>Assurance-accidents LAA</strong>
+                <span>Facultatif pour indépendants — fortement recommandé (couverture accidents pro + non-pro)</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-ijm">
+              <div class="toggle-label">
+                <strong>Indemnités journalières maladie (IJM)</strong>
+                <span>Protège votre revenu en cas d'incapacité de travail pour maladie</span>
+              </div>
+            </label>
+
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-lpp">
+              <div class="toggle-label">
+                <strong>2e pilier LPP (retraite)</strong>
+                <span>Cotisation volontaire à une fondation collective — déductible fiscalement</span>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Info légale sous le formulaire -->
+        <div style="padding:16px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border);">
+          <p style="font-size:0.8rem;color:var(--text-light);">
+            <strong style="color:var(--text-mid);">Sources 2025 :</strong> AHV-IV.ch, BSV.admin.ch, caisses cantonales AF. Le barème AVS dégressif est calculé par interpolation linéaire — l'écart avec le calcul officiel est généralement &lt; 50 CHF. Les taux AF, LAA et IJM sont des estimations ; obtenez un devis auprès de votre caisse ou assureur.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Résultats -->
+      <div class="calc-results-section">
+        <div class="results-card">
+
+          <div class="results-header">
+            <h3>Résultats estimés 2025</h3>
+            <div class="taux-global">
+              <div>Taux de charges</div>
+              <strong id="res-taux">11.4 %</strong>
+            </div>
+          </div>
+
+          <div class="results-body">
+
+            <!-- Net estimé -->
+            <div class="results-net">
+              <div class="results-net__label">Revenu net estimé après charges</div>
+              <div class="results-net__value" id="res-net">CHF 70'960</div>
+              <div class="results-net__monthly" id="res-net-mo">≈ CHF 5'913 / mois</div>
+            </div>
+
+            <!-- Barre visuelle -->
+            <div class="results-bar">
+              <div class="results-bar__label">
+                <span>Charges sociales</span>
+                <span id="res-taux-bar">11.4 %</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill--charges" id="bar-charges" style="width:11.4%"></div>
+              </div>
+            </div>
+
+            <!-- Détail -->
+            <div class="results-breakdown">
+              <div class="breakdown-row" id="row-avs">
+                <span class="breakdown-row__label">AVS / AI / APG</span>
+                <span class="breakdown-row__pct"></span>
+                <span class="breakdown-row__amount">CHF 0</span>
+              </div>
+              <div class="breakdown-row" id="row-af">
+                <span class="breakdown-row__label">Allocations familiales</span>
+                <span class="breakdown-row__pct"></span>
+                <span class="breakdown-row__amount">—</span>
+              </div>
+              <div class="breakdown-row" id="row-laa">
+                <span class="breakdown-row__label">Accidents (LAA)</span>
+                <span class="breakdown-row__pct"></span>
+                <span class="breakdown-row__amount">—</span>
+              </div>
+              <div class="breakdown-row" id="row-ijm">
+                <span class="breakdown-row__label">Ind. journalières maladie</span>
+                <span class="breakdown-row__pct"></span>
+                <span class="breakdown-row__amount">—</span>
+              </div>
+              <div class="breakdown-row" id="row-lpp">
+                <span class="breakdown-row__label">2e pilier LPP</span>
+                <span class="breakdown-row__pct"></span>
+                <span class="breakdown-row__amount">—</span>
+              </div>
+              <div class="breakdown-row breakdown-row--total">
+                <span class="breakdown-row__label">Total charges sociales</span>
+                <span class="breakdown-row__pct"></span>
+                <span class="breakdown-row__amount" id="row-total-amount">CHF 0</span>
+              </div>
+            </div>
+
+            <!-- Périodes -->
+            <div class="results-periods">
+              <div class="period-box">
+                <span class="period-box__label">Par mois</span>
+                <span class="period-box__value" id="res-mensuel">CHF 0</span>
+              </div>
+              <div class="period-box">
+                <span class="period-box__label">Par trimestre</span>
+                <span class="period-box__value" id="res-trimestriel">CHF 0</span>
+              </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+              <strong>⚠ Estimation indicative.</strong> Ce calculateur ne remplace pas un calcul officiel de votre caisse AVS cantonale. Les taux AF, LAA et IJM sont des moyennes.
+            </div>
+
+            <!-- CTAs -->
+            <div class="results-ctas">
+              <a href="index.html#produits" class="btn btn--primary" style="justify-content:center;text-align:center;">
+                Obtenir le Pack Administratif — CHF 39 →
+              </a>
+              <a href="index.html#produits" class="btn btn--outline" style="justify-content:center;text-align:center;font-size:0.85rem;">
+                Kit Transition Employé → Indépendant — CHF 59
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Aide contextuelle -->
+        <div style="margin-top:16px;padding:16px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);">
+          <h4 style="font-size:0.85rem;margin-bottom:8px;">💡 Bon à savoir</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+            <li style="font-size:0.8rem;color:var(--text-mid);">→ La caisse AVS facture en général <strong>trimestriellement</strong> — pensez à provisionner.</li>
+            <li style="font-size:0.8rem;color:var(--text-mid);">→ Les cotisations AVS sont <strong>déductibles</strong> du revenu imposable.</li>
+            <li style="font-size:0.8rem;color:var(--text-mid);">→ Le 2e pilier (LPP) volontaire est également déductible fiscalement.</li>
+            <li style="font-size:0.8rem;color:var(--text-mid);">→ Si votre CA dépasse <strong>CHF 100'000</strong>, l'inscription TVA devient obligatoire.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="margin-top:0;">
+    <div class="container">
+      <div class="footer__bottom">
+        <a href="index.html" style="color:rgba(255,255,255,0.65);">← Retour à l'accueil</a>
+        <span>© 2025 IndéSwiss · Nyon, Vaud</span>
+        <span>Taux mis à jour : janvier 2025</span>
+      </div>
+      <p class="footer__disclaimer">Outil indicatif — ne constitue pas un conseil juridique ou d'assurance. Consultez votre caisse AVS ou un professionnel agréé pour toute décision importante.</p>
+    </div>
+  </footer>
+
+  <script src="js/calculateur.js"></script>
+</body>
+</html>
