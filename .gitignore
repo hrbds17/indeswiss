@@ -1,3 +1,10 @@
 produits/node_modules/
 produits/package-lock.json
 .claude/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
